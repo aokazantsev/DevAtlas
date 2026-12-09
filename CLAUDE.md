@@ -108,8 +108,8 @@ Compose и DI, цели `android` и `jvm`.
 
 ## Сборка и проверки
 
-- Сборки на ПК разработчика — через очередь ресурсов: `python "<dev-config>/rules/hooks/slots.py" run -- ./gradlew …`
-  (папка вне слотов другого проекта: ритуальной чистки нет, ждёт только чужую сборку).
+- Сборки на ПК разработчика — через очередь ресурсов: `"$PY" "<dev-config>/rules/hooks/buildq.py" run -- ./gradlew …`
+  (`$PY` — прямой путь интерпретатора из `rules\machine.md`; сброса дерева нет, ждёт только чужую сборку).
 - Перед коммитом: `./gradlew detekt :detekt-rules:test :designsystem:testAndroidHostTest
   :shared:testAndroidHostTest :themeformat:jvmTest :tools:themecheck:test :app:assembleSslDebug :app:assembleNoSslDebug
   :app:connectedSslDebugAndroidTest` (e2e — на телефоне, обёртка сама
